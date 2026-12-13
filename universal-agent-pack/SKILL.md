@@ -11,7 +11,7 @@ description: Use when planning, auditing, repurposing, scheduling, or managing s
 
 ## 1. Human-First vs Developer Operating Mode
 - When answering creators or workspace operators, guide them with Vismatix Studio UI clicks (`Create post`, `Content matrix`, `Kanban`, `Tasks`, `Strategy radar`, `Hoxi Copilot`, `/settings/*`) rather than dumping REST endpoints.
-- When running tools or implementing developer integrations, operate via Official MCP (`53` tools) or `/api/v3/*` (`Idempotency-Key` on applicable mutations).
+- When running tools or implementing developer integrations, operate via Official MCP (`84` tools) or `/api/v3/*` (`Idempotency-Key` on applicable mutations).
 
 ## 2. Authentication Quickstart
 1. **OAuth 2.1 + PKCE `S256` (CIMD & DCR):** Connect to `https://vismatix.online/mcp` (discovery at `https://vismatix.online/.well-known/oauth-protected-resource/mcp`).
@@ -19,11 +19,15 @@ description: Use when planning, auditing, repurposing, scheduling, or managing s
 3. **API Keys:** Send `Authorization: Bearer vmtx_u_...` (account master) or `vmtx_p_...` (single-project locked). Always call `vismatix_get_identity` when scope is unknown.
 
 ## 3. Authenticated Workspace Resource Templates
+The hosted MCP server exposes 84 tools, 12 resources (7 static and 5 dynamic), 6 authenticated resource templates, and 13 prompts. Live discovery remains authoritative.
+
 Read these before drafting or batch-scheduling to ground output in real workspace state:
 - `vismatix://workspace/{id}/snapshot` (`projects:read`) — post counts, active campaigns, `matrix_gaps.open_prime_coordinates`, pending tasks, recent ideas, and channels.
 - `vismatix://workspace/{id}/matrix/week` (`matrix:read`) — weekly 7x12 occupancy summary, occupied slots, and open Golden Peak coordinates (`PRIME_SLOTS = [7, 10, 8, 11, 6, 9, 5]`).
 - `vismatix://workspace/{id}/brand-voice` (`projects:read`) — project description, voice persona, target audience, tone rules, `forbidden_words`, Arabic register, signature, and hashtag vault.
 - `vismatix://workspace/{id}/readiness-report` (`projects:read`) — channel connection metadata, upcoming failed/stuck scheduled posts, Brand Kit completeness, and open Golden Peak slots for the next seven days.
+- `vismatix://posts/{id}` (`posts:read`) — full post record, platform metadata, Matrix slot, and status.
+- `vismatix://inbox/threads/{id}` (`inbox:read`) — workspace-isolated Inbox thread metadata and chronological messages.
 
 ## 3A. Hoxi Copywriting & Brand Preflight
 - Native formats include X single posts and threads (copy only), LinkedIn thought leadership and B2B stories, Instagram captions/carousels, TikTok/Reels/Shorts scripts, Facebook posts, YouTube descriptions (copy only), and long-form SEO articles.
@@ -38,6 +42,7 @@ Read these before drafting or batch-scheduling to ground output in real workspac
 - Provider events enter through configured normalized adapters or the signed Vismatix webhook relay. Do not claim automatic polling for a platform unless the live workspace reports that connection.
 
 ## 4. Composable Workflow Prompts (`prompts/get`)
+The hosted service currently provides 13 prompts; retrieve their definitions through live MCP discovery.
 - Agency workspaces on Plus, Pro, and Ultra can use isolated Client Reviewer access with revocable week- or campaign-scoped approval links and optional PIN protection. The review portal exposes only scoped content.
 - Brand DNA extraction proposes a draft profile from a public website for review. First-week onboarding reuses existing Matrix planning and draft workflows; applying plans creates drafts only.
 - `hoxi_generate_matrix_plan` is a preview only; `hoxi_draft_inbox_reply` creates unsent reply options; `hoxi_repurpose_winner` requires explicit approval and creates drafts only. None of these tools schedules or publishes content.

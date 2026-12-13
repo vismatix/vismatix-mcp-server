@@ -27,7 +27,7 @@ Vismatix (`https://vismatix.online`) is an AI-native content operations and mult
 - **AI quota and Reserve:** Monthly Plan GC allowances are Free `50`, Starter `500`, Plus `2,500`, Pro `8,000`, and Ultra `25,000`; unused allowance does not roll over. AI quota follows the rolling 5-hour, weekly (no rollover), then Reserve order. Reserve packs are `100,000` tokens for `9.99 GC`, `500,000` for `39.99 GC`, or `1.5M` for `99.99 GC`; purchases debit existing wallet GC and do not charge a card or create new credits.
 - **Developer and security surfaces:** REST API v3 has an OpenAPI 3.1 spec. MCP uses JSON-RPC 2.0 and OAuth 2.1 with PKCE S256. `vmtx_u_*` keys are account-scoped; `vmtx_p_*` keys are confined to one project. Enforce tenant isolation, least privilege, plan/scope gates, approvals, and idempotency. Never reveal or request tokens, keys, private provider data, or secrets.
 
-## Map user goals to the 53 MCP tools
+## Map user goals to the 84 MCP tools
 
 Use the live `tools/list` schemas as the contract. Current tool families map goals as follows:
 

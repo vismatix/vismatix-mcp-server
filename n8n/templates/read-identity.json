@@ -1,0 +1,25 @@
+{
+  "name": "Vismatix — Read identity",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://vismatix.online/api/v3/me",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": { "timeout": 30000 }
+      },
+      "id": "0e678823-340d-4ed7-a779-b3bcd68ca011",
+      "name": "Read Vismatix identity",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300],
+      "credentials": { "httpHeaderAuth": { "name": "Vismatix API" } }
+    }
+  ],
+  "connections": {},
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "34d91cf0-0e22-4ca9-b249-c0bf0cfc3403",
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}
