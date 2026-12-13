@@ -39,6 +39,24 @@ test('maps the AI endpoint selector only through the supported v3 allowlist', ()
   }
 });
 
+test('maps the public device-auth, bio-page, and RSS operations to their v3 routes', () => {
+  const cases = [
+    { name: 'vismatix_poll_device_auth', args: { device_code: 'test-device-code' }, method: 'POST', path: '/agentauth/token', requiresAuth: false },
+    { name: 'vismatix_manage_bio_page', args: { workspace_id: 1, operation: 'sync_brand_dna' }, method: 'POST', path: '/bio-page/sync-brand-dna', requiresAuth: true },
+    { name: 'vismatix_manage_rss_feeds', args: { workspace_id: 1, operation: 'poll', feed_id: 7 }, method: 'POST', path: '/rss-feeds/7/poll', requiresAuth: true },
+  ] as const;
+
+  for (const expected of cases) {
+    const call = resolveToolCall(expected.name, expected.args);
+    assert.equal(call.kind, 'rest');
+    if (call.kind === 'rest') {
+      assert.equal(call.request.method, expected.method, expected.name);
+      assert.equal(call.request.path, expected.path, expected.name);
+      assert.equal(call.request.requiresAuth, expected.requiresAuth, expected.name);
+    }
+  }
+});
+
 test('keeps public guide tools local and requires no API credential', () => {
   assert.deepEqual(resolveToolCall('vismatix_get_auth_instructions', {}), {
     kind: 'local',

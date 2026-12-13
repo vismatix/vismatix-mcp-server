@@ -6,6 +6,8 @@ The public REST API v3 base URL is `https://vismatix.online/api/v3`. Use either 
 
 Use the public OpenAPI contract at [`../../../specs/openapi.json`](../../../specs/openapi.json) for exact operation parameters and response shapes. The hosted MCP endpoint is `https://vismatix.online/mcp`; the public pre-login discovery endpoint is `https://vismatix.online/mcp/public`.
 
+The hosted API v3 also exposes routes not listed in the OpenAPI snapshot: `POST /agentauth/device`, `POST /agentauth/token`, `GET|POST /rss-feeds`, `POST /rss-feeds/{id}/poll`, `DELETE /rss-feeds/{id}`, and `GET|PUT /bio-page` (with `POST /bio-page/sync-brand-dna`). All paths are relative to `/api/v3`; the RSS feed routes are plan-gated.
+
 ## Scope and mutation rules
 
 - Start with `GET /me` if token scope is unknown.

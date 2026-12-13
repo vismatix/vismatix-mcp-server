@@ -838,8 +838,10 @@ Base prefix: **`https://vismatix.online/api/v3`** (or `https://vismatix.online/a
 - `GET /templates` | `GET /templates/categories` | `GET /templates/{id}` | `POST /templates/{id}/apply`
 - `GET /notifications` *(vmtx_u_)* | `GET /notifications/unread-count` | `POST /notifications/mark-all-read` | `POST /notifications/{id}/read` | `DELETE /notifications/{id}`
 
-### Analytics, Webhooks, Wallet, GEO & Verified AI
+### Analytics, Automation, Webhooks, Wallet, GEO & Verified AI
 - Post-publish analytics stores time-series snapshots and workspace-safe post rollups for impressions, reach, likes, comments, shares, saves, clicks, video views, and engagement rate. `GET /analytics/overview` returns workspace KPIs and trends; `GET /analytics/posts` ranks published posts and supports CSV; `GET /analytics/heatmap` aggregates measured engagement into the 7×12 weekly Matrix; `GET /analytics/export` returns the client report. `POST /analytics/sync` queues a workspace refresh; `POST /analytics/posts/{post}/sync` refreshes one accessible post with rate limiting. `POST /analytics/posts/{post}/diagnose` returns a measurement-grounded Hoxi post-mortem; `POST /analytics/posts/{post}/repurpose` creates draft-only content in eligible open Golden Peak cells.
+- `GET /rss-feeds` | `POST /rss-feeds` | `POST /rss-feeds/{id}/poll` | `DELETE /rss-feeds/{id}` — Manage workspace RSS-to-Matrix feeds; the route family is plan-gated.
+- `GET /bio-page` | `PUT /bio-page` | `POST /bio-page/sync-brand-dna` — Read or update the Link-in-Bio page and sync it from Brand DNA.
 - Live provider analytics are currently collected from connected Facebook and Instagram accounts with the required provider grants and an external published-post ID. Missing metrics and unsupported providers are reported as unavailable, not zero or estimated. Deterministic sandbox metrics are explicitly labeled and restricted to local/testing or sandbox connections.
 - `GET /webhooks/presets` *(vmtx_u_)* | `GET /webhooks` | `POST /webhooks` | `GET /webhooks/{id}` | `GET /webhooks/{id}/deliveries` | `PUT /webhooks/{id}` | `POST /webhooks/{id}/test` | `POST /webhooks/{id}/retry` *(returns 409 if no retryable persisted failed deliveries)* | `DELETE /webhooks/{id}`
 - `GET /wallet` *(vmtx_u_)* | `GET /wallet/transactions` | `POST /wallet/redeem` | `POST /wallet/transfer` *(Idempotency-Key critical)*
@@ -941,7 +943,7 @@ Vismatix provides a **Remote MCP Server** over Streamable HTTP with JSON-RPC 2.0
   1. The agent calls `vismatix_begin_device_auth` (`POST https://vismatix.online/mcp/public` or `POST https://vismatix.online/api/mcp/auth/device` / `POST https://vismatix.online/api/v3/agentauth/device`).
   2. Vismatix issues a secret `device_code`, an unambiguous 8-character `user_code` (valid `15` minutes / `900s`), and `verification_uri`: `https://vismatix.online/agentauth`.
   3. User signs in on `https://vismatix.online/agentauth` and clicks **Approve & Connect Agent**.
-  4. Agent polls `vismatix_poll_device_auth` (or `POST https://vismatix.online/api/mcp/auth/token`) every `3s` with `device_code` to receive a real `vmtx_u_` or `vmtx_p_` token once.
+  4. Agent polls `vismatix_poll_device_auth` (`POST https://vismatix.online/api/mcp/auth/token` or its API v3 alias `POST https://vismatix.online/api/v3/agentauth/token`) every `3s` with `device_code` to receive a real `vmtx_u_` or `vmtx_p_` token once.
   - Complete sign-in and device authorization only through the official Vismatix authorization pages. Never share credentials or device codes in public channels.
 
 ### 3) Copy-Paste MCP Client Configurations
