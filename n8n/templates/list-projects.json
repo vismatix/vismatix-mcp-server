@@ -1,0 +1,27 @@
+{
+  "name": "Vismatix — List accessible projects",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://vismatix.online/api/v3/projects",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": { "parameters": [{ "name": "per_page", "value": "25" }] },
+        "options": { "timeout": 30000 }
+      },
+      "id": "27f67de8-40d1-44a7-acd8-26e5d29a5b20",
+      "name": "List accessible projects",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300],
+      "credentials": { "httpHeaderAuth": { "name": "Vismatix API" } }
+    }
+  ],
+  "connections": {},
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "1a2bc1cd-03c7-4b13-b15d-e712e8035917",
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}

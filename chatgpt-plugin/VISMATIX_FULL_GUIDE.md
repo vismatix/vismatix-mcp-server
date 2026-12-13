@@ -234,7 +234,7 @@ Use these workflows to move from a user's goal to a clear, verifiable result. Ke
 8. [Developer REST API v3 Security, Keys, Rate Limits, Wallet & Idempotency](#8-developer-rest-api-v3-security-keys-rate-limits-wallet--idempotency)
 9. [Complete Catalog: 130 REST API v3 Route Contracts & Examples](#9-complete-catalog-130-rest-api-v3-route-contracts--examples)
 10. [Webhooks, HMAC-SHA256 Verification & SDKs](#10-webhooks-hmac-sha256-verification--sdks)
-10B. [Official Vismatix MCP Server (`/mcp`, `/agentauth` Device Auth & 53 Tools)](#10b-official-vismatix-mcp-server-mcp-agentauth-device-auth--53-tools)
+10B. [Official Vismatix MCP Server (`/mcp`, `/agentauth` Device Auth & 84 Tools)](#10b-official-vismatix-mcp-server-mcp-agentauth-device-auth--84-tools)
 11. [Drop-In Autonomous Agent System Prompt & Tool Schemas (20 Functions)](#11-drop-in-autonomous-agent-system-prompt--tool-schemas-20-functions)
 12. [Complete Live `/docs` Page-by-Page Reference (All 35 Pages)](#12-complete-live-docs-page-by-page-reference-all-35-pages)
 
@@ -911,9 +911,9 @@ Base prefix: **`https://vismatix.online/api/v3`** (or `https://vismatix.online/a
 
 ---
 
-## 10B. Official Vismatix MCP Server (`/mcp`, `/agentauth` Device Auth & 53 Tools)
+## 10B. Official Vismatix MCP Server (`/mcp`, `/agentauth` Device Auth & 84 Tools)
 
-Vismatix provides a **Remote MCP Server** over Streamable HTTP with JSON-RPC 2.0, OAuth 2.1 + PKCE (`S256`), CIMD, and DCR. It currently exposes **53 tools** (10 public and 43 authenticated), 7 static documentation resources, 4 authenticated workspace resource templates, and 9 workflow prompts. Clients should discover live capabilities and schemas when connecting. Notifications return an empty HTTP `202` response when accepted.
+Vismatix provides a **Remote MCP Server** over Streamable HTTP with JSON-RPC 2.0, OAuth 2.1 + PKCE (`S256`), CIMD, and DCR. It currently exposes **84 tools**, 12 resources (7 static and 5 dynamic), 6 authenticated workspace resource templates, and 13 workflow prompts. Clients should discover live capabilities and schemas when connecting. Notifications return an empty HTTP `202` response when accepted.
 
 ### 1) Official Connection Endpoints & Transports
 - **Primary Authenticated Remote MCP (OAuth 2.1 + Bearer API Key):**
@@ -975,8 +975,8 @@ Vismatix provides a **Remote MCP Server** over Streamable HTTP with JSON-RPC 2.0
   ```
 - **Zero-Auth Public Pre-Login URL (`vismatix_list_docs`, `vismatix_begin_device_auth`, etc.):**
   - Use `https://vismatix.online/mcp/public` when an unauthenticated agent needs public Vismatix documentation or `/agentauth` device flow without OAuth.
-### 4) Complete MCP Capabilities (53 Tools + 7 Static Resources + 4 Workspace Resource Templates + 9 Prompts)
-- **Validation & Self-Correction (`v3.3.0`):** Invalid parameters return `INVALID_PARAMS` with `invalid_fields` and a concrete `recovery_hint`; ID fields require positive integer values, and API v3 errors (`FORBIDDEN_PROJECT_KEY`, `AI_API_ACCESS_DISABLED`, `VALIDATION_ERROR`, `RATE_LIMIT_EXCEEDED`, etc.) also return `recovery_hint` so connected agents can self-correct on retry without looping. JSON-RPC notifications have no response body (HTTP `202`); `id:null` remains a request; `Accept` negotiates JSON/SSE and `Mcp-Session-Id` is established on initialize and echoed on follow-up requests.
+### 4) Complete MCP Capabilities (84 Tools + 12 Resources + 6 Workspace Resource Templates + 13 Prompts)
+- **Validation & Self-Correction (`v3.4.0`):** Invalid parameters return `INVALID_PARAMS` with `invalid_fields` and a concrete `recovery_hint`; ID fields require positive integer values, and API v3 errors (`FORBIDDEN_PROJECT_KEY`, `AI_API_ACCESS_DISABLED`, `VALIDATION_ERROR`, `RATE_LIMIT_EXCEEDED`, etc.) also return `recovery_hint` so connected agents can self-correct on retry without looping. JSON-RPC notifications have no response body (HTTP `202`); `id:null` remains a request; `Accept` negotiates JSON/SSE and `Mcp-Session-Id` is established on initialize and echoed on follow-up requests.
 - **Public Pre-Login Discovery, Full User Docs & Auth Tools (Zero Account Required — 10 Tools):**
   - `vismatix_list_docs` — Lists all 13 User Handbook guides & 22 Developer Docs pages with titles, slugs, categories, and URLs
   - `vismatix_read_doc` — Reads complete clean Markdown of any User Handbook guide (`concept`, `matrix`, `kanban`, `tasks`, `ideas`, `hookmeter`, `templates`, `radar`, `ai`, `publishing`, `geo`, `shortcuts`, `audio-zen`), Developer page, or `all_user_guides` in `en` / `ar`
@@ -1026,12 +1026,14 @@ Vismatix provides a **Remote MCP Server** over Streamable HTTP with JSON-RPC 2.0
   - `vismatix_manage_notifications` (`list`, `unread_count`, `mark_read`, `mark_all_read`, `delete` — `vmtx_u_`)
   - `vismatix_ai_studio_v3` (`generate`, `hook-scorer`, `audit-hook`, `improve`, `repurpose-all`, `suggest-hashtags`, `optimal-times` — requires admin-verified `vmtx_u_`)
 - **7 Static MCP Resources (`resources/list`, `resources/read`):** `vismatix://guide/agent-pack`, `vismatix://guide/quick`, `vismatix://guide/llms`, `vismatix://docs/handbook-all`, `vismatix://docs/full-guide`, `vismatix://docs/studio-ui-map`, `vismatix://api/openapi`
-- **4 Authenticated Workspace Resource Templates (`resources/templates/list`, `resources/read`):**
+- **6 Authenticated Workspace Resource Templates (`resources/templates/list`, `resources/read`):**
   - `vismatix://workspace/{id}/snapshot` — project metadata, post counts, active campaigns, open Prime Slots, pending tasks, recent ideas, and publishing channels (`projects:read`)
   - `vismatix://workspace/{id}/matrix/week` — weekly 84-slot occupancy stats, occupied slots, and open peak coordinates (`matrix:read`)
   - `vismatix://workspace/{id}/brand-voice` — workspace brief, Brand Kit persona, target audience, tone rules, forbidden words, Arabic register, signature, and hashtag vault (`projects:read`)
-  - `vismatix://workspace/{id}/readiness-report` — channel credential health metadata, upcoming failed/stuck posts, Brand Kit completeness, and open Golden Peak windows for seven days (`projects:read`)
-- **9 MCP Workflow Prompts (`prompts/list`, `prompts/get`):** `human-studio-companion`, `agent-auth-onboarding`, `weekly-content-planner`, `geo-article-auditor`, `weekly_content_sprint`, `brand_audit_and_realign`, `campaign_matrix_fill`, `cross_channel_repurpose`, `preflight_and_publish_week`
+  - `vismatix://workspace/{id}/readiness-report` — channel connection metadata, upcoming failed/stuck posts, Brand Kit completeness, and open Golden Peak windows for seven days (`projects:read`)
+  - `vismatix://posts/{id}` — full post record, platform metadata, Matrix slot, and status (`posts:read`)
+  - `vismatix://inbox/threads/{id}` — workspace-isolated Inbox thread metadata and chronological messages (`inbox:read`)
+- **13 MCP Workflow Prompts (`prompts/list`, `prompts/get`):** `human-studio-companion`, `agent-auth-onboarding`, `weekly-content-planner`, `geo-article-auditor`, `weekly_content_sprint`, `brand_audit_and_realign`, `campaign_matrix_fill`, `cross_channel_repurpose`, `preflight_and_publish_week`, `weekly_matrix_campaign`, `localized_multichannel_post`, `brand_dna_audit`, `smart_inbox_reply`
 
 ---
 
@@ -2813,7 +2815,7 @@ Standalone Markdown manual covering the full platform, Hoxi writing formats and 
 
 [Download VISMATIX_FULL_GUIDE.md](/docs/agent-pack/VISMATIX_FULL_GUIDE.md)
 
-OAuth 2.1 + MCP • 53 Tools • CIMD • DCR • /agentauth
+OAuth 2.1 + MCP • 84 Tools • CIMD • DCR • /agentauth
 
 ###### Official Vismatix MCP Server (OAuth 2.1, `/agentauth` & Zero-Auth Public Docs)
 
@@ -2854,7 +2856,7 @@ POST https://vismatix.online/api/mcp/auth/device
 POST https://vismatix.online/api/mcp/auth/token
 ```
 
-Supports OAuth 2.1 with 17 granular scopes, optional `offline_access`, and project locking; API keys (`vmtx_u_` / `vmtx_p_`); 53 MCP tools; 7 static resources; 4 authenticated workspace resource templates; and 9 workflow prompts. Notifications return an empty HTTP 202 response.
+Supports OAuth 2.1 with 17 granular scopes, optional `offline_access`, and project locking; API keys (`vmtx_u_` / `vmtx_p_`); 84 MCP tools; 12 resources; 6 authenticated workspace resource templates; and 13 workflow prompts. Notifications return an empty HTTP 202 response.
 
 Authenticated Workspace Resource Templates (`resources/read` )
 
@@ -2975,7 +2977,7 @@ Core Operating Rules:
 
  llmstxt.org + OpenAPI 3.1 + JSON Tools
 
-[GET /llms.txt Standard AI Crawler Index ↗](/llms.txt) [GET /llms-full.txt Inline Full Knowledge Corpus ↗](/llms-full.txt) [GET /docs/agent-pack?target=tools 53 MCP Tools + 72 OpenAPI Operations Across 62 Paths ↗](/docs/agent-pack?target=tools&inline=1) [GET /docs/developer/v3?format=json REST API v3 JSON Spec →](/docs/developer/v3?format=json) [GET /api/v3/openapi.json OpenAPI 3.1.0 Contract →](/api/v3/openapi.json)
+[GET /llms.txt Standard AI Crawler Index ↗](/llms.txt) [GET /llms-full.txt Inline Full Knowledge Corpus ↗](/llms-full.txt) [GET /docs/agent-pack?target=tools 84 MCP Tools + 84 OpenAPI Operations Across 101 Paths ↗](/docs/agent-pack?target=tools&inline=1) [GET /docs/developer/v3?format=json REST API v3 JSON Spec →](/docs/developer/v3?format=json) [GET /api/v3/openapi.json OpenAPI 3.1.0 Contract →](/api/v3/openapi.json)
 
 ---
 

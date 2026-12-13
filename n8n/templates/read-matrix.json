@@ -1,0 +1,27 @@
+{
+  "name": "Vismatix — Read weekly matrix",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://vismatix.online/api/v3/matrix",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": { "parameters": [{ "name": "project_id", "value": "={{ $json.project_id }}" }] },
+        "options": { "timeout": 30000 }
+      },
+      "id": "30db2a88-5a0e-42d7-a86d-12307c16d90f",
+      "name": "Read weekly matrix",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300],
+      "credentials": { "httpHeaderAuth": { "name": "Vismatix API" } }
+    }
+  ],
+  "connections": {},
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "fb3ade34-1b9f-45cb-a0c7-0c07f7cbcb88",
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}

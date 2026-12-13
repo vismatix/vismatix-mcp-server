@@ -6,12 +6,14 @@ description: Use when planning, auditing, repurposing, scheduling, or managing s
 # Vismatix Autonomous Agent Skill Playbook
 
 > **Production Host:** `https://vismatix.online` | **Environment Root:** `https://vismatix.online`
-> **MCP Server:** `v3.3.0` | **Remote MCP (OAuth 2.1 / Bearer):** `https://vismatix.online/mcp` | **Public Pre-Login Docs MCP:** `https://vismatix.online/mcp/public`
+> **MCP Server:** `v3.4.0` (84 tools) | **Remote MCP (OAuth 2.1 / Bearer):** `https://vismatix.online/mcp` | **Public Pre-Login Docs MCP:** `https://vismatix.online/mcp/public`
 > **Device Portal:** `https://vismatix.online/agentauth` | **REST API v3:** `https://vismatix.online/api/v3`
 
 ## 1. Human-First vs Developer Operating Mode
 - When answering creators or workspace operators, guide them with Vismatix Studio UI clicks (`Create post`, `Content matrix`, `Kanban`, `Tasks`, `Strategy radar`, `Hoxi Copilot`, `/settings/*`) rather than dumping REST endpoints.
-- When running tools or implementing developer integrations, operate via Official MCP (`53` tools, including measured post-publish analytics tools) or `/api/v3/*` (`Idempotency-Key` on applicable mutations).
+- When running tools or implementing developer integrations, operate via Official MCP (`84` tools, including measured post-publish analytics tools) or `/api/v3/*` (`Idempotency-Key` on applicable mutations).
+
+The hosted MCP server currently exposes 84 tools, 12 resources (7 static and 5 dynamic), 6 authenticated resource templates, and 13 prompts. Treat live discovery as authoritative.
 
 ## 2. Authentication Quickstart
 1. **OAuth 2.1 + PKCE `S256` (CIMD & DCR):** Connect to `https://vismatix.online/mcp` (discovery at `https://vismatix.online/.well-known/oauth-protected-resource`).

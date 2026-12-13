@@ -1,0 +1,39 @@
+{
+  "name": "@vismatix/mcp-server",
+  "version": "1.0.0",
+  "description": "Open-core MCP adapter for Vismatix public REST API v3",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "bin": {
+    "vismatix-mcp-server": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test test/*.test.ts",
+    "start": "node dist/cli.js",
+    "packs:build": "node scripts/build-agent-packs.mjs",
+    "check": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}
